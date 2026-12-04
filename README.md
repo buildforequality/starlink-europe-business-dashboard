@@ -6,7 +6,7 @@ A lightweight dashboard for exploring Europe-focused business demand, growth, an
 
 The dashboard is a static site, so viewing the repository source on GitHub does not render it as a website. GitHub Pages deployment is configured in `.github/workflows/pages.yml`; after Pages is enabled for the repository, pushes to `main` deploy the dashboard to <https://buildforequality.github.io/starlink-europe-business-dashboard/>.
 
-This repository is private. GitHub Pages availability and site access depend on the repository owner's plan and Pages visibility settings. The deployment does not change repository visibility. Do not make the repository public without explicitly deciding to publish its source.
+This repository is public, and the dashboard is publicly accessible at the GitHub Pages URL above. Pushes to `main` automatically redeploy the site.
 
 ## Run it
 
