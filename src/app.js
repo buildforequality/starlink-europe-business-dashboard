@@ -21,7 +21,11 @@ function formatCount(value) {
   return numberFormat.format(value);
 }
 
-function renderBars(container, series, key, color, formatValue) {
+function formatRate(value) {
+  return `${value > 0 ? "+" : ""}${(value * 100).toFixed(1)}%`;
+}
+
+function renderBars(container, series, key, formatValue, positiveColor, negativeColor = positiveColor) {
   const width = 560;
   const height = 220;
   const left = 42;
@@ -30,18 +34,32 @@ function renderBars(container, series, key, color, formatValue) {
   const bottom = 40;
   const plotWidth = width - left - right;
   const plotHeight = height - top - bottom;
-  const maxValue = Math.max(...series.map((item) => item[key]), 1) * 1.12;
+  const values = series.map((item) => item[key]);
+  const minValue = Math.min(0, ...values);
+  const maxValue = Math.max(0, ...values);
+  const allZero = minValue === 0 && maxValue === 0;
+  const range = maxValue - minValue;
+  const padding = (range || Math.max(Math.abs(minValue), Math.abs(maxValue), 0.01)) * 0.08;
+  const domainMin = minValue < 0 || allZero ? minValue - padding : 0;
+  const domainMax = maxValue > 0 || allZero ? maxValue + padding : 0;
+  const domainRange = domainMax - domainMin || 1;
+  const yFor = (value) => top + ((domainMax - value) / domainRange) * plotHeight;
+  const zeroY = yFor(0);
   const slot = plotWidth / series.length;
   const barWidth = Math.min(24, slot * 0.58);
-  const grid = [0, 0.5, 1].map((fraction) => {
-    const y = top + plotHeight * fraction;
-    return `<line class="grid-line" x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"></line><text class="axis-label" x="${left - 8}" y="${y + 4}" text-anchor="end">${formatValue(Math.round(maxValue * (1 - fraction)))}</text>`;
+  const ticks = [...new Set([domainMax, 0, domainMin])];
+  const grid = ticks.map((value) => {
+    const y = yFor(value);
+    const lineClass = value === 0 ? "grid-line zero-line" : "grid-line";
+    return `<line class="${lineClass}" x1="${left}" y1="${y}" x2="${width - right}" y2="${y}"></line><text class="axis-label" x="${left - 8}" y="${y + 4}" text-anchor="end">${formatValue(value)}</text>`;
   }).join("");
   const bars = series.map((item, index) => {
     const value = item[key];
-    const barHeight = (value / maxValue) * plotHeight;
+    const valueY = yFor(value);
     const x = left + slot * index + (slot - barWidth) / 2;
-    const y = top + plotHeight - barHeight;
+    const y = Math.min(zeroY, valueY);
+    const barHeight = Math.abs(zeroY - valueY);
+    const color = value < 0 ? negativeColor : positiveColor;
     return `<g><title>${formatMonth(item.month)}: ${formatValue(value)}</title><rect x="${x}" y="${y}" width="${barWidth}" height="${barHeight}" rx="4" fill="${color}"></rect><text class="axis-label month-label" x="${x + barWidth / 2}" y="${height - 13}" text-anchor="middle">${formatMonth(item.month)}</text></g>`;
   }).join("");
   container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${container.getAttribute("data-label")}">${grid}${bars}</svg>`;
@@ -100,10 +118,10 @@ function update() {
   const growthChart = document.querySelector("#growth-chart");
   const churnChart = document.querySelector("#churn-chart");
   demandChart.dataset.label = "Monthly business orders";
-  growthChart.dataset.label = "Monthly net site additions";
+  growthChart.dataset.label = "Monthly net growth rate";
   churnChart.dataset.label = "Monthly churn rate";
-  renderBars(demandChart, series, "orders", "#29a9e8", formatCount);
-  renderBars(growthChart, series, "netAdds", "#49bd91", formatCount);
+  renderBars(demandChart, series, "orders", formatCount, "#29a9e8");
+  renderBars(growthChart, series, "growthRate", formatRate, "#49bd91", "#d66b4b");
   renderChurn(churnChart, series);
 
   const marketNames = selectedMarket === "all" ? markets : [selectedMarket];

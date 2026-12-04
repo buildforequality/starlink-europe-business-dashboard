@@ -46,6 +46,7 @@ export function getMonthlySeries(records) {
     .map((month) => ({
       ...month,
       netAdds: month.activations - month.disconnects,
+      growthRate: month.startingSites === 0 ? 0 : (month.activations - month.disconnects) / month.startingSites,
       churnRate: month.startingSites === 0 ? 0 : month.disconnects / month.startingSites
     }));
 }

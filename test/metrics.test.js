@@ -32,6 +32,7 @@ test("monthly series aggregates markets and computes monthly churn", () => {
   assert.equal(series[0].orders, selected.filter((record) => record.month === series[0].month)
     .reduce((total, record) => total + record.orders, 0));
   assert.equal(series[0].churnRate, series[0].disconnects / series[0].startingSites);
+  assert.equal(series[0].growthRate, series[0].netAdds / series[0].startingSites);
 });
 
 test("each market's active site balance reconciles month to month", () => {
@@ -50,4 +51,20 @@ test("market breakdown only includes requested markets", () => {
   const selected = getPeriodRecords(records, "all", 3);
   const summaries = getMarketSummaries(selected, ["France", "Spain"]);
   assert.deepEqual(summaries.map((summary) => summary.market), ["France", "Spain"]);
+});
+
+test("Ireland and Europe show early contraction followed by full-year recovery", () => {
+  assert.ok(markets.includes("Ireland"));
+  const allMonths = getMonthlySeries(getPeriodRecords(records, "all", 12));
+  const irelandMonths = getMonthlySeries(getPeriodRecords(records, "Ireland", 12));
+
+  assert.ok(allMonths[0].netAdds < 0);
+  assert.ok(allMonths[1].netAdds < 0);
+  assert.ok(allMonths.slice(2).every((month) => month.netAdds > 0));
+  assert.ok(allMonths.reduce((total, month) => total + month.netAdds, 0) > 0);
+  assert.ok(irelandMonths[0].netAdds < 0);
+  assert.ok(irelandMonths[1].netAdds < 0);
+  assert.ok(irelandMonths.slice(2).every((month) => month.netAdds > 0));
+  assert.ok(irelandMonths.reduce((total, month) => total + month.netAdds, 0) > 0);
+  assert.ok(allMonths.every((month) => month.churnRate >= 0));
 });

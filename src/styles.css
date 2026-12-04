@@ -60,6 +60,7 @@ h2 { margin: 0; color: #20344d; font-size: 15px; font-weight: 680; letter-spacin
 .chart { width: 100%; margin-top: 12px; }
 .chart svg { display: block; width: 100%; overflow: visible; }
 .grid-line { stroke: #edf1f5; stroke-width: 1; }
+.zero-line { stroke: #aab5c2; stroke-width: 1.5; }
 .axis-label { fill: #95a1b0; font-size: 9px; font-family: inherit; }
 .month-label { font-size: 8px; }
 .market-panel { margin-top: 16px; padding: 18px 20px 10px; }

@@ -21,7 +21,7 @@ Then open the local URL printed by the server (usually <http://localhost:4173>).
 
 ## Demo data
 
-The dashboard currently uses **illustrative demo data only**. All figures are fabricated for demonstrating the dashboard and are not actual Starlink results. The fixed, reproducible dataset is generated in `src/data.js` for six European markets over 12 months.
+The dashboard currently uses **illustrative demo data only**. All figures are fabricated for demonstrating the dashboard and are not actual Starlink results. The fixed, reproducible dataset is generated in `src/data.js` for seven markets, including Ireland, over 12 months. The demo scenario intentionally shows two months of Europe-wide negative net growth, followed by recovery and positive net adds across the full year.
 
 To connect a real source, replace `src/data.js` with an adapter that returns records in the same shape:
 
@@ -43,8 +43,9 @@ Keep the market list and record fields aligned with the source, and preserve the
 
 - **Orders (demand):** business orders received during the selected period.
 - **Active sites:** active service locations at the end of the latest month in the selected period.
-- **Net adds (growth):** activations minus disconnects during the selected period.
-- **Churn rate:** disconnects divided by starting active sites summed across selected market-months. This is a period rate, not an annualized rate.
-- **Monthly trend charts:** orders, net adds, and monthly churn rate (disconnects divided by starting sites) for each month.
+- **Net adds:** activations minus disconnects. Net adds can be negative in months when disconnects exceed activations.
+- **Monthly net growth rate:** net adds divided by opening active sites for that month. It can be negative; the full-period net adds KPI sums monthly net adds.
+- **Churn rate:** disconnects divided by opening active sites. The selected-period KPI is the weighted average of monthly market churn rates (sum of disconnects divided by sum of opening sites across selected market-months); it is not cumulative or annualized.
+- **Monthly trend charts:** orders, net growth rate, and monthly churn rate for each month.
 
-Filters select one market or all six and the latest 3, 6, or 12 months available in the dataset.
+Filters select one market or all seven and the latest 3, 6, or 12 months available in the dataset.
