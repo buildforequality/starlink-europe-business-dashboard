@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b2c">
+    <meta name="description" content="Europe business operations dashboard for demand, growth, and churn.">
+    <title>Europe Operations | Starlink Business</title>
+    <link rel="stylesheet" href="/src/styles.css">
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Europe operations dashboard home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">STARLINK <span>BUSINESS</span></span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span> EUROPE OPERATIONS</div>
+    </header>
+
+    <main class="dashboard">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">BUSINESS INTELLIGENCE <span>/</span> EUROPE</p>
+          <h1 id="page-title">Operations overview</h1>
+          <p class="subtitle">Demand, growth and customer retention across European markets.</p>
+        </div>
+        <div class="demo-label"><span aria-hidden="true">ⓘ</span> Illustrative demo data · not Starlink results</div>
+      </section>
+
+      <section class="filters" aria-label="Dashboard filters">
+        <label>
+          <span class="filter-label">MARKET</span>
+          <select id="market-filter" aria-label="Filter by market">
+            <option value="all">All European markets</option>
+          </select>
+        </label>
+        <label>
+          <span class="filter-label">PERIOD</span>
+          <select id="period-filter" aria-label="Select period">
+            <option value="3">Last 3 months</option>
+            <option value="6">Last 6 months</option>
+            <option value="12" selected>Last 12 months</option>
+          </select>
+        </label>
+        <p id="period-caption" class="period-caption"></p>
+      </section>
+
+      <section class="kpi-grid" aria-label="Key performance indicators">
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-icon demand-icon" aria-hidden="true">↗</span><span class="kpi-title">ORDERS</span><span class="kpi-tag">DEMAND</span></div>
+          <p class="kpi-value" id="orders-value">—</p>
+          <p class="kpi-caption" id="orders-caption">Orders in selected period</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-icon active-icon" aria-hidden="true">◉</span><span class="kpi-title">ACTIVE SITES</span><span class="kpi-tag">INSTALLED BASE</span></div>
+          <p class="kpi-value" id="active-value">—</p>
+          <p class="kpi-caption">Active at period end</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-icon growth-icon" aria-hidden="true">↑</span><span class="kpi-title">NET ADDS</span><span class="kpi-tag">GROWTH</span></div>
+          <p class="kpi-value" id="growth-value">—</p>
+          <p class="kpi-caption">Activations less disconnects</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-icon churn-icon" aria-hidden="true">↘</span><span class="kpi-title">CHURN RATE</span><span class="kpi-tag">RETENTION</span></div>
+          <p class="kpi-value" id="churn-value">—</p>
+          <p class="kpi-caption">Period disconnects / opening base</p>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Demand, growth and churn trends">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">DEMAND</p><h2>Business orders</h2></div>
+            <span class="unit-label">ORDERS / MONTH</span>
+          </div>
+          <div class="chart" id="demand-chart"></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">GROWTH</p><h2>Monthly net adds</h2></div>
+            <span class="unit-label">SITES / MONTH</span>
+          </div>
+          <div class="chart" id="growth-chart"></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">RETENTION</p><h2>Monthly churn rate</h2></div>
+            <span class="unit-label">DISCONNECTS / OPENING BASE</span>
+          </div>
+          <div class="chart" id="churn-chart"></div>
+        </article>
+      </section>
+
+      <section class="panel market-panel" aria-labelledby="market-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">MARKET BREAKDOWN</p><h2 id="market-heading">European markets</h2></div>
+          <span class="unit-label">SELECTED PERIOD</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">MARKET</th><th scope="col">ORDERS</th><th scope="col">ACTIVE SITES</th><th scope="col">NET ADDS</th><th scope="col">CHURN RATE</th></tr>
+            </thead>
+            <tbody id="market-table"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>Metric definitions and data source guidance in <a href="/README.md">README</a>.</footer>
+    </main>
+  </body>
+</html>
