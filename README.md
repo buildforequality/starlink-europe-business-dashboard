@@ -2,6 +2,12 @@
 
 A lightweight dashboard for exploring Europe-focused business demand, growth, and churn. It runs locally in a browser and uses no external APIs or dependencies.
 
+## View it on GitHub
+
+The dashboard is a static site, so viewing the repository source on GitHub does not render it as a website. GitHub Pages deployment is configured in `.github/workflows/pages.yml`; after Pages is enabled for the repository, pushes to `main` deploy the dashboard to <https://buildforequality.github.io/starlink-europe-business-dashboard/>.
+
+This repository is private. GitHub Pages availability and site access depend on the repository owner's plan and Pages visibility settings. The deployment does not change repository visibility. Do not make the repository public without explicitly deciding to publish its source.
+
 ## Run it
 
 Use Node.js 18 or newer:
